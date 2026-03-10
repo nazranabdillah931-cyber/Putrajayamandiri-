@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putra Jaya Mandiri — Distributor Terpercaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-mid: #132848;
+    --gold: #C9972A;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5E6C0;
+    --cream: #FAF6EF;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+    --light: #F0EBE0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,29,58,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(201,151,42,0.25);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 900; color: var(--navy);
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .nav-brand span { color: var(--gold); display: block; font-size: 11px; font-family: 'DM Sans', sans-serif; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy) !important;
+    padding: 8px 20px; border-radius: 6px;
+    font-weight: 600 !important; color: var(--navy) !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 75% 50%, rgba(201,151,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 20% 80%, rgba(19,40,72,0.8) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(201,151,42,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,151,42,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-shape {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 620px; height: 620px;
+    border: 1px solid rgba(201,151,42,0.15);
+    border-radius: 50%;
+  }
+  .hero-shape::before {
+    content: '';
+    position: absolute; inset: 40px;
+    border: 1px solid rgba(201,151,42,0.1);
+    border-radius: 50%;
+  }
+  .hero-shape::after {
+    content: '';
+    position: absolute; inset: 100px;
+    border: 1px solid rgba(201,151,42,0.08);
+    border-radius: 50%;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 620px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,151,42,0.12);
+    border: 1px solid rgba(201,151,42,0.3);
+    color: var(--gold-light);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before { content: '●'; font-size: 8px; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 17px; line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 40px;
+    max-width: 500px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    padding: 14px 32px; border-radius: 8px;
+    font-weight: 700; font-size: 15px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(201,151,42,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,151,42,0.4); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px; border-radius: 8px;
+    font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,151,42,0.08); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 5%;
+    display: flex; gap: 48px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 1px; margin-top: 4px; }
+
+  /* SECTION BASE */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900; line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px; color: var(--gray); line-height: 1.7; max-width: 520px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 64px;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card-main {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 48px;
+    position: relative; overflow: hidden;
+  }
+
+  .about-card-main::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,151,42,0.2), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .about-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin-bottom: 24px;
+  }
+
+  .about-card-main h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--white); margin-bottom: 12px;
+  }
+
+  .about-card-main p { color: rgba(255,255,255,0.6); line-height: 1.7; font-size: 15px; }
+
+  .about-tag {
+    position: absolute; bottom: -20px; right: 32px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); padding: 12px 24px; border-radius: 100px;
+    font-weight: 700; font-size: 13px;
+    box-shadow: 0 8px 24px rgba(201,151,42,0.35);
+  }
+
+  .about-features { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+
+  .feature-row {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+
+  .feature-dot {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--gold-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .feature-row h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .feature-row p { font-size: 14px; color: var(--gray); line-height: 1.5; }
+
+  /* PRODUK */
+  .produk { background: var(--cream); }
+
+  .produk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+
+  .produk-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .produk-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(11,29,58,0.12); }
+
+  .produk-card.featured {
+    background: var(--navy);
+    border-color: var(--gold);
+  }
+
+  .produk-top {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+    position: relative; overflow: hidden;
+  }
+
+  .produk-card:not(.featured) .produk-top { background: var(--light); }
+  .produk-card.featured .produk-top {
+    background: linear-gradient(135deg, rgba(201,151,42,0.15), rgba(201,151,42,0.05));
+  }
+
+  .featured-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px;
+  }
+
+  .produk-body { padding: 28px; }
+
+  .produk-card:not(.featured) .produk-body h3 { color: var(--navy); font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; }
+  .produk-card.featured .produk-body h3 { color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; }
+  .produk-card:not(.featured) .produk-body p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+  .produk-card.featured .produk-body p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; }
+
+  .produk-tag {
+    display: inline-block; margin-top: 16px;
+    background: var(--gold-pale); color: var(--gold);
+    font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 100px;
+  }
+  .produk-card.featured .produk-tag { background: rgba(201,151,42,0.2); color: var(--gold-light); }
+
+  /* SISTEM */
+  .sistem { background: var(--navy); overflow: hidden; position: relative; }
+
+  .sistem::before {
+    content: '';
+    position: absolute; right: -200px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border: 1px solid rgba(201,151,42,0.1); border-radius: 50%;
+  }
+
+  .sistem .section-title { color: var(--white); }
+  .sistem .section-sub { color: rgba(255,255,255,0.55); }
+
+  .sistem-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 64px; position: relative;
+  }
+
+  .sistem-steps::before {
+    content: '';
+    position: absolute; top: 36px; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .step-item { text-align: center; padding: 0 20px; position: relative; }
+
+  .step-num {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 8px 32px rgba(201,151,42,0.4);
+  }
+
+  .step-item h4 { color: var(--white); font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .step-item p { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.6; }
+
+  /* KEUNGGULAN */
+  .keunggulan { background: var(--white); }
+
+  .keunggulan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+
+  .k-card {
+    padding: 36px 28px;
+    border: 1px solid var(--light);
+    border-radius: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .k-card:hover { border-color: var(--gold); box-shadow: 0 16px 48px rgba(201,151,42,0.1); }
+
+  .k-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+  .k-card h4 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .k-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+  /* KONTAK */
+  .kontak { background: var(--cream); }
+
+  .kontak-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; margin-top: 64px; align-items: start;
+  }
+
+  .kontak-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; color: var(--navy); margin-bottom: 24px;
+  }
+
+  .kontak-item {
+    display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px;
+  }
+
+  .kontak-ico {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--navy); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .kontak-item h5 { font-size: 13px; font-weight: 600; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .kontak-item p { font-size: 15px; font-weight: 500; color: var(--navy); }
+
+  .kontak-form { background: var(--white); border-radius: 20px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+  .kontak-form h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 12px 16px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--navy);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    padding: 14px; border-radius: 8px;
+    font-weight: 700; font-size: 15px;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(201,151,42,0.3);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,151,42,0.4); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 64px 5% 32px;
+    border-top: 1px solid rgba(201,151,42,0.2);
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+
+  .footer-brand .nav-brand { font-size: 20px; margin-bottom: 16px; display: block; }
+  .footer-brand p { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.7; max-width: 300px; }
+
+  .footer-col h5 {
+    color: var(--gold-light); font-size: 12px;
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 13px; }
+
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 2s infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 40px rgba(37,211,102,0.6); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 100px; right: 28px; z-index: 300;
+    background: var(--navy); color: var(--white);
+    padding: 14px 24px; border-radius: 10px;
+    font-size: 14px; font-weight: 500;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transform: translateX(120%);
+    transition: transform 0.4s ease;
+  }
+  .toast.show { transform: translateX(0); }
+
+  @media (max-width: 900px) {
+    .about-grid, .kontak-wrapper { grid-template-columns: 1fr; gap: 48px; }
+    .produk-grid, .keunggulan-grid { grid-template-columns: 1fr 1fr; }
+    .sistem-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .sistem-steps::before { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-stats { position: static; margin-top: 48px; gap: 32px; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .produk-grid, .keunggulan-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .hero-stats { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">P</div>
+    <div class="nav-brand">
+      Putra Jaya Mandiri
+      <span>Distributor Resmi</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#sistem">Sistem</a></li>
+    <li><a href="#mitra">Kemitraan</a></li>
+    <li><a href="#kontak" class="nav-cta">Hubungi Kami</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-shape"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Distributor Terpercaya Sukabumi</div>
+    <h1>
+      Putra Jaya
+      <em>Mandiri</em>
+    </h1>
+    <p>Distributor kebutuhan pokok terpercaya — rokok, bumbu renteng, makanan ringan & lebih. Melayani toko retail dan grosir di wilayah Sukabumi dengan sistem distribusi profesional dan profit margin yang jelas.</p>
+    <div class="hero-actions">
+      <a href="#mitra" class="btn-primary">Gabung Jadi Mitra</a>
+      <a href="#produk" class="btn-outline">Lihat Produk Kami</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Lini Produk</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Segmen Pasar</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Cash & Tunai</div>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+  <div>
+    <span class="section-label">Tentang Kami</span>
+    <h2 class="section-title">Distributor Kebutuhan Pokok<br>untuk Retail & Grosir Sukabumi</h2>
+    <p class="section-sub">CV Putra Jaya Mandiri adalah usaha distribusi kebutuhan pokok yang dikelola oleh Fuad Hasanudin, berbasis di Kp. Pasir Ipis, Ds. Gunungguruh, Kec. Gunungguruh, Kab. Sukabumi.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-card-main">
+        <div class="about-icon">🏪</div>
+        <h3>Visi & Misi</h3>
+        <p>Mengembangkan jaringan distribusi produk kebutuhan pokok yang kuat dan merata — menjangkau toko retail maupun grosir di seluruh wilayah Sukabumi dengan profit margin yang transparan dan sistem kerja sama yang adil.</p>
+      </div>
+      <div class="about-tag">✓ Berbasis Gunungguruh, Sukabumi</div>
+    </div>
+
+    <div>
+      <p style="color: var(--gray); line-height: 1.8; font-size: 15px; margin-bottom: 32px;">
+        Dipimpin langsung oleh <strong style="color:var(--navy)">Fuad Hasanudin</strong>, kami membangun jaringan distribusi berbasis kepercayaan. Fokus pada pengembangan produk dan pendistribusian yang efisien dengan margin keuntungan yang telah ditetapkan dan transparan bagi semua mitra.
+      </p>
+
+      <div class="about-features">
+        <div class="feature-row">
+          <div class="feature-dot">🎯</div>
+          <div>
+            <h4>Target Pasar Jelas</h4>
+            <p>Melayani toko retail dan grosir — dua segmen pasar utama yang saling menguatkan.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot">💰</div>
+          <div>
+            <h4>Profit Margin Terstruktur</h4>
+            <p>Setiap produk memiliki margin keuntungan yang sudah ditetapkan — jelas, adil, dan transparan.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot">🤝</div>
+          <div>
+            <h4>Terbuka untuk Mitra</h4>
+            <p>Sistem bagi hasil share profit sesuai kesepakatan bagi yang berminat bergabung sebagai mitra.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-dot">📍</div>
+          <div>
+            <h4>Berbasis Sukabumi</h4>
+            <p>Lokal, cepat, dan kenal medan. Beroperasi dari Gunungguruh untuk seluruh wilayah Sukabumi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="produk" id="produk">
+  <div style="text-align: center;">
+    <span class="section-label">Produk Kami</span>
+    <h2 class="section-title">Kebutuhan Pokok Lengkap<br>untuk Retail & Grosir</h2>
+    <p class="section-sub" style="margin: 0 auto;">Empat lini produk utama yang kami distribusikan dengan profit margin yang telah ditetapkan secara transparan.</p>
+  </div>
+
+  <div class="produk-grid" style="grid-template-columns: repeat(4,1fr);">
+    <div class="produk-card featured">
+      <div class="produk-top">
+        🚬
+        <span class="featured-badge">Utama</span>
+      </div>
+      <div class="produk-body">
+        <h3>Rokok</h3>
+        <p>Berbagai merek rokok populer. Produk dengan perputaran tercepat di setiap toko retail dan grosir.</p>
+        <span class="produk-tag">Perputaran Harian Tinggi</span>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-top">🌶️</div>
+      <div class="produk-body">
+        <h3>Bumbu Renteng</h3>
+        <p>Bumbu dapur rencengan siap saji. Produk yang selalu dicari dan habis cepat di setiap warung.</p>
+        <span class="produk-tag">Margin Tetap</span>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-top">🍟</div>
+      <div class="produk-body">
+        <h3>Makanan Ringan</h3>
+        <p>Snack dan camilan populer berbagai merek. Cocok untuk toko retail yang ingin lengkapi rak dagangan.</p>
+        <span class="produk-tag">Varian Lengkap</span>
+      </div>
+    </div>
+
+    <div class="produk-card">
+      <div class="produk-top">📦</div>
+      <div class="produk-body">
+        <h3>Dan Lainnya</h3>
+        <p>Lini produk terus berkembang sesuai kebutuhan pasar. Hubungi kami untuk informasi produk terbaru.</p>
+        <span class="produk-tag">Terus Berkembang</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEM -->
+<section class="sistem" id="sistem">
+  <span class="section-label" style="color: var(--gold);">Cara Kerja</span>
+  <h2 class="section-title">Sistem Pleting —<br>Sederhana & Menguntungkan</h2>
+  <p class="section-sub">Empat langkah mudah yang membuat distribusi berjalan efisien setiap hari, tanpa kerumitan.</p>
+
+  <div class="sistem-steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <h4>Ambil Stok Pagi</h4>
+      <p>Salesman datang ke gudang, pilih stok sesuai rute, bayar tunai sebelum berangkat.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <h4>Keliling ke Warung</h4>
+      <p>Door-to-door ke warung-warung dalam zona yang sudah dipetakan. Jual dengan harga sendiri.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <h4>Terima Cash</h4>
+      <p>Semua transaksi tunai di tempat. Tidak ada bon, tidak ada kredit, tidak ada risiko.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <h4>Laporan & Setoran</h4>
+      <p>Sore hari setor sisa stok dan laporan harian ke supplier. Tutup buku, hitung penghasilan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="keunggulan" id="keunggulan">
+  <div style="text-align:center;">
+    <span class="section-label">Mengapa Kami</span>
+    <h2 class="section-title">Keunggulan Putra Jaya Mandiri</h2>
+    <p class="section-sub" style="margin: 0 auto;">Kami bukan sekadar supplier. Kami adalah mitra bisnis yang hadir konsisten setiap hari.</p>
+  </div>
+
+  <div class="keunggulan-grid">
+    <div class="k-card">
+      <span class="k-icon">🎯</span>
+      <h4>Zero Bon Policy</h4>
+      <p>Kebijakan tegas: semua transaksi tunai. Tidak ada piutang, tidak ada risiko macet bagi siapapun.</p>
+    </div>
+    <div class="k-card">
+      <span class="k-icon">🗺️</span>
+      <h4>Pemetaan Zona Rapi</h4>
+      <p>Setiap salesman punya zona eksklusif. Tidak ada tumpang tindih, distribusi lebih efisien dan adil.</p>
+    </div>
+    <div class="k-card">
+      <span class="k-icon">📊</span>
+      <h4>Laporan Harian Terstruktur</h4>
+      <p>Setiap salesman wajib laporan harian. Pemilik usaha selalu tahu pergerakan stok secara real.</p>
+    </div>
+    <div class="k-card">
+      <span class="k-icon">💼</span>
+      <h4>Mitra Mandiri</h4>
+      <p>Salesman bukan karyawan bergaji — mereka mitra mandiri dengan penghasilan dari selisih harga sendiri.</p>
+    </div>
+    <div class="k-card">
+      <span class="k-icon">🏘️</span>
+      <h4>Lokal & Kenal Medan</h4>
+      <p>Berbasis Sukabumi, kami mengenal karakter setiap wilayah dan kebutuhan warung di tiap desa.</p>
+    </div>
+    <div class="k-card">
+      <span class="k-icon">📈</span>
+      <h4>Potensi Penghasilan Jelas</h4>
+      <p>Transparansi harga modal. Semakin rajin keliling, semakin besar penghasilan salesman.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MITRA -->
+<section id="mitra" style="background: linear-gradient(135deg, #0B1D3A 0%, #132848 100%); padding: 100px 5%; position:relative; overflow:hidden;">
+  <div style="position:absolute;top:-100px;right:-100px;width:400px;height:400px;border:1px solid rgba(201,151,42,0.12);border-radius:50%;"></div>
+  <div style="position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border:1px solid rgba(201,151,42,0.08);border-radius:50%;"></div>
+
+  <div style="position:relative;z-index:2;text-align:center;max-width:700px;margin:0 auto 60px;">
+    <span class="section-label" style="color:var(--gold);">Peluang Kemitraan</span>
+    <h2 class="section-title" style="color:var(--white);">Berminat Jadi Mitra<br>Share Profit Bagi Hasil?</h2>
+    <p style="color:rgba(255,255,255,0.6);font-size:16px;line-height:1.7;">Kami membuka peluang kerjasama bagi hasil untuk pengembangan dan pendistribusian produk. Keuntungan dibagi sesuai kesepakatan dan ketentuan yang berlaku — transparan dan saling menguntungkan.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:960px;margin:0 auto;position:relative;z-index:2;">
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,151,42,0.2);border-radius:16px;padding:36px 28px;text-align:center;transition:border-color 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,151,42,0.2)'">
+      <div style="font-size:40px;margin-bottom:20px;">💼</div>
+      <h4 style="color:var(--gold-light);font-size:18px;font-weight:700;margin-bottom:10px;">Mitra Investor</h4>
+      <p style="color:rgba(255,255,255,0.55);font-size:14px;line-height:1.7;">Investasi modal untuk pengembangan stok dan distribusi. Bagi hasil sesuai proporsi investasi yang disepakati.</p>
+    </div>
+    <div style="background:rgba(201,151,42,0.1);border:1px solid var(--gold);border-radius:16px;padding:36px 28px;text-align:center;">
+      <div style="font-size:40px;margin-bottom:20px;">🛵</div>
+      <h4 style="color:var(--gold-light);font-size:18px;font-weight:700;margin-bottom:10px;">Mitra Salesman</h4>
+      <p style="color:rgba(255,255,255,0.55);font-size:14px;line-height:1.7;">Sistem pleting — ambil stok dengan harga modal, jual lebih tinggi ke retail/grosir, selisih jadi penghasilan Anda.</p>
+      <div style="margin-top:16px;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:100px;display:inline-block;">PALING DIMINATI</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(201,151,42,0.2);border-radius:16px;padding:36px 28px;text-align:center;transition:border-color 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,151,42,0.2)'">
+      <div style="font-size:40px;margin-bottom:20px;">🏪</div>
+      <h4 style="color:var(--gold-light);font-size:18px;font-weight:700;margin-bottom:10px;">Mitra Toko</h4>
+      <p style="color:rgba(255,255,255,0.55);font-size:14px;line-height:1.7;">Toko retail atau grosir yang ingin jadi pelanggan tetap dengan harga distributor dan prioritas stok.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:48px;position:relative;z-index:2;">
+    <a href="https://wa.me/6282213678484?text=Halo%20Putra%20Jaya%20Mandiri%2C%20saya%20berminat%20jadi%20mitra%20bagi%20hasil." target="_blank" class="btn-primary" style="font-size:16px;padding:16px 40px;">
+      💬 Hubungi Kami untuk Info Kemitraan
+    </a>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section class="kontak" id="kontak">
+  <span class="section-label">Hubungi Kami</span>
+  <h2 class="section-title">Kontak &amp;<br>Informasi Langsung</h2>
+  <p class="section-sub">Hubungi Fuad Hasanudin langsung via WhatsApp atau kirim pesan melalui form di bawah ini.</p>
+
+  <div class="kontak-wrapper">
+    <div class="kontak-info">
+      <h3>Detail Kontak</h3>
+
+      <div class="kontak-item">
+        <div class="kontak-ico">👤</div>
+        <div>
+          <h5>Pemilik Usaha</h5>
+          <p>Fuad Hasanudin</p>
+        </div>
+      </div>
+
+      <div class="kontak-item">
+        <div class="kontak-ico">📍</div>
+        <div>
+          <h5>Alamat</h5>
+          <p>Kp. Pasir Ipis RT 42/RW 08<br>Ds. Gunungguruh, Kec. Gunungguruh<br>Kab. Sukabumi, Jawa Barat</p>
+        </div>
+      </div>
+
+      <div class="kontak-item">
+        <div class="kontak-ico">📱</div>
+        <div>
+          <h5>WhatsApp</h5>
+          <p>0822-1367-8484</p>
+        </div>
+      </div>
+
+      <div class="kontak-item">
+        <div class="kontak-ico">🕐</div>
+        <div>
+          <h5>Jam Operasional</h5>
+          <p>Senin–Sabtu, 06.00 – 17.00 WIB</p>
+        </div>
+      </div>
+
+      <div class="kontak-item">
+        <div class="kontak-ico">💳</div>
+        <div>
+          <h5>Rekening Pembayaran</h5>
+          <p>Bank Mandiri — 1820011603040<br><small style="color:var(--gray)">a.n. FUAD HASANUDIN</small></p>
+        </div>
+      </div>
+
+      <a href="https://wa.me/6282213678484?text=Halo%20Putra%20Jaya%20Mandiri%2C%20saya%20ingin%20bertanya%20lebih%20lanjut." target="_blank" class="btn-primary" style="display:inline-block; margin-top:16px;">
+        💬 Chat via WhatsApp
+      </a>
+    </div>
+
+    <div class="kontak-form">
+      <h3>Kirim Pesan</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="Nama Anda">
+        </div>
+        <div class="form-group">
+          <label>No. WhatsApp</label>
+          <input type="tel" placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Keperluan</label>
+        <select>
+          <option value="">-- Pilih Keperluan --</option>
+          <option>Daftar Jadi Salesman Mitra</option>
+          <option>Kerjasama Bagi Hasil (Investor)</option>
+          <option>Toko Ingin Jadi Pelanggan Tetap</option>
+          <option>Pertanyaan tentang Produk</option>
+          <option>Kerjasama Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Pesan</label>
+        <textarea placeholder="Tulis pesan Anda di sini..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Kirim Pesan →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div class="logo-icon">P</div>
+        <span class="nav-brand" style="color:white;">Putra Jaya Mandiri<span>Distributor Resmi</span></span>
+      </div>
+      <p>Distributor kebutuhan pokok terpercaya di Sukabumi. Dikelola oleh Fuad Hasanudin — sistem distribusi profesional untuk retail & grosir.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Navigasi</h5>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#sistem">Cara Kerja</a></li>
+        <li><a href="#mitra">Kemitraan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Kontak</h5>
+      <ul>
+        <li><a href="https://wa.me/6282213678484" target="_blank">WA: 0822-1367-8484</a></li>
+        <li><a href="#">Kp. Pasir Ipis, Gunungguruh</a></li>
+        <li><a href="#">Kab. Sukabumi, Jawa Barat</a></li>
+        <li><a href="#">Bank Mandiri: 1820011603040</a></li>
+        <li><a href="#">a.n. Fuad Hasanudin</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 CV Putra Jaya Mandiri — Fuad Hasanudin. Semua hak dilindungi.</p>
+    <p style="color:rgba(255,255,255,0.2);">Distribusi Terpercaya · Sukabumi · Jawa Barat</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/6282213678484?text=Halo%20Putra%20Jaya%20Mandiri!" target="_blank" title="Chat WhatsApp">💬</a>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ Pesan diterima! Kami akan segera menghubungi Anda.</div>
+
+<script>
+  function handleSubmit() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.produk-card, .k-card, .step-item, .feature-row').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
